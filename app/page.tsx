@@ -100,9 +100,12 @@ export default function Home() {
                 </motion.div>
               </Link>
             
-              <a href="#study" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white transition-all whitespace-nowrap h-[56px] md:h-[58px]">
-                See what&apos;s inside
-              </a>
+              <a
+  href="#study"
+  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[58px]"
+>
+  See what&apos;s inside
+</a>
             </div>
 
             <div className="flex flex-wrap gap-3 mt-4">
