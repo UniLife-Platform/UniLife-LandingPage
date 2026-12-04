@@ -80,6 +80,23 @@ const STEPS = [
   },
 ];
 
+const LOGO_CAMPUSES = [
+  { name: "OOU", domain: "oouagoiwoye.edu.ng" },
+  { name: "UNILAG", domain: "unilag.edu.ng" },
+  { name: "LASU", domain: "lasu.edu.ng" },
+  { name: "Trinity", domain: "trinityuniversity.edu.ng" },
+  { name: "LASUED", domain: "lasued.edu.ng" },
+  { name: "EkoUNIMED", domain: "ekounimed.edu.ng" },
+  { name: "Anchor", domain: "aul.edu.ng" },
+  { name: "LASUSTECH", domain: "lasustech.edu.ng" },
+  { name: "Caleb", domain: "calebuniversity.edu.ng" },
+  { name: "Pan-Atlantic", domain: "pan-atlantic.edu.ng" },
+  { name: "James Hope", domain: "jameshopeuniversity.edu.ng" },
+  { name: "Augustine", domain: "aui.edu.ng" },
+  { name: "NOUN", domain: "noun.edu.ng" },
+  { name: "NUTM", domain: "nutm.edu.ng" },
+];
+
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
   show: {
@@ -107,6 +124,33 @@ function CategoryBadge({ category }: { category: Campus["category"] }) {
       className={`inline-flex items-center font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${tones[category]}`}
     >
       {category}
+    </span>
+  );
+}
+
+function CampusChip({ name, domain }: { name: string; domain: string }) {
+  return (
+    <span className="inline-flex items-center gap-2.5 pl-2 pr-5 py-2 rounded-full bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10 shadow-[0_4px_14px_rgba(20,21,26,0.06)] hover:border-[#FFD23F] hover:-translate-y-0.5 transition-all shrink-0">
+      <span
+        aria-hidden="true"
+        className="relative w-9 h-9 rounded-full bg-[#F6F2E7] dark:bg-white/10 border border-black/10 dark:border-white/10 flex items-center justify-center overflow-hidden"
+      >
+        <span className="font-display text-[11px] uppercase text-[#46473f] dark:text-[#F6F2E7]">
+          {name.slice(0, 3)}
+        </span>
+        <img
+          src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
+          alt={`${name} logo`}
+          loading="lazy"
+          className="absolute inset-0 w-full h-full object-cover bg-white"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
+      </span>
+      <span className="font-bold text-sm text-[#14151A] dark:text-[#F6F2E7] whitespace-nowrap">
+        {name}
+      </span>
     </span>
   );
 }
@@ -255,6 +299,24 @@ export default function CampusTourPage() {
             speed={32}
             className="text-[#14151A] dark:text-[#F6F2E7]"
           />
+        </div>
+
+        {/* Campus logo horizontal slide */}
+        <div className="mb-16 md:mb-24">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a8a7f] text-center mb-5">
+            14 campuses on the route
+          </p>
+          <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <motion.div
+              className="flex w-max gap-4"
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{ duration: 40, ease: "linear", repeat: Infinity }}
+            >
+              {[...LOGO_CAMPUSES, ...LOGO_CAMPUSES].map((c, i) => (
+                <CampusChip key={`${c.name}-${i}`} name={c.name} domain={c.domain} />
+              ))}
+            </motion.div>
+          </div>
         </div>
 
         {/* 2. ABOUT THE TOUR */}
