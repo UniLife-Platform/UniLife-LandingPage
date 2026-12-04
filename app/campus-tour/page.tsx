@@ -17,6 +17,14 @@ import {
   Flag,
   Route,
 } from "lucide-react";
+import {
+  SplitHeading,
+  ShinyText,
+  CountUp,
+  TiltCard,
+  Magnetic,
+  Marquee,
+} from "./animations";
 
 type Campus = {
   n: number | string;
@@ -187,15 +195,13 @@ export default function CampusTourPage() {
               Lagos State · Direct-to-Student
             </motion.span>
 
-            <motion.h1
-              variants={fadeUp}
-              className="font-display text-[clamp(2.4rem,6.5vw,4.75rem)] uppercase leading-[0.98] tracking-tight text-[#14151A] dark:text-[#F6F2E7] mb-5"
-            >
-              UniLife Campus{" "}
+            <h1 className="font-display text-[clamp(2.4rem,6.5vw,4.75rem)] uppercase leading-[0.98] tracking-tight text-[#14151A] dark:text-[#F6F2E7] mb-5">
+              <SplitHeading text="UniLife Campus" delay={0.15} />
+              <br className="hidden sm:block" />{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFD23F] via-[#ff3d81] to-[#4f7fff]">
-                Activation Tour
+                <SplitHeading text="Activation Tour" delay={0.45} />
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               variants={fadeUp}
@@ -209,27 +215,48 @@ export default function CampusTourPage() {
               variants={fadeUp}
               className="font-mono text-sm sm:text-base font-bold uppercase tracking-[0.18em] text-[#ff3d81] mb-8"
             >
-              Your Campus. Connected.
+              <ShinyText>Your Campus. Connected.</ShinyText>
             </motion.p>
 
             <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center gap-4">
-              <Link
-                href="/download"
-                className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider bg-[#FFD23F] text-[#14151A] border-2 border-[#14151A] dark:border-[#F6F2E7] shadow-[4px_4px_0_#ff3d81] hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#ff3d81] active:translate-y-0 active:shadow-[2px_2px_0_#ff3d81] transition-all cursor-pointer"
-              >
-                <span>Get the App</span>
-                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
-              </Link>
-              <a
-                href="#itinerary"
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider bg-transparent text-[#14151A] dark:text-[#F6F2E7] border-2 border-[#14151A] dark:border-[#F6F2E7] hover:bg-[#14151A] hover:text-[#F6F2E7] dark:hover:bg-[#F6F2E7] dark:hover:text-[#14151A] transition-colors cursor-pointer"
-              >
-                <MapPin className="w-4 h-4" aria-hidden="true" />
-                View Itinerary
-              </a>
+              <Magnetic strength={0.3}>
+                <Link
+                  href="/download"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider bg-[#FFD23F] text-[#14151A] border-2 border-[#14151A] dark:border-[#F6F2E7] shadow-[4px_4px_0_#ff3d81] hover:scale-[1.02] hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#ff3d81] active:translate-y-0 active:shadow-[2px_2px_0_#ff3d81] transition-all cursor-pointer"
+                >
+                  <span>Get the App</span>
+                  <ArrowUpRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />
+                </Link>
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <a
+                  href="#itinerary"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-sm uppercase tracking-wider bg-transparent text-[#14151A] dark:text-[#F6F2E7] border-2 border-[#14151A] dark:border-[#F6F2E7] hover:bg-[#14151A] hover:text-[#F6F2E7] dark:hover:bg-[#F6F2E7] dark:hover:text-[#14151A] transition-colors cursor-pointer"
+                >
+                  <MapPin className="w-4 h-4" aria-hidden="true" />
+                  View Itinerary
+                </a>
+              </Magnetic>
             </motion.div>
           </motion.div>
         </section>
+
+        {/* Kinetic marquee band */}
+        <div className="-mx-6 md:-mx-16 mb-16 md:mb-24 border-y-2 border-[#14151A] dark:border-[#F6F2E7]/20 bg-[#FFD23F] dark:bg-[#1c1d25] py-3 overflow-hidden">
+          <Marquee
+            items={[
+              "Study",
+              "Connect",
+              "Thrive",
+              "Your Campus. Connected.",
+              "Lagos Activation Tour",
+              "14 Campuses",
+              "Direct-to-Student",
+            ]}
+            speed={32}
+            className="text-[#14151A] dark:text-[#F6F2E7]"
+          />
+        </div>
 
         {/* 2. ABOUT THE TOUR */}
         <section id="about" className="mb-16 md:mb-24 scroll-mt-28">
@@ -272,7 +299,7 @@ export default function CampusTourPage() {
                   Field Team
                 </span>
                 <span className="font-display text-2xl uppercase text-[#14151A] dark:text-[#F6F2E7]">
-                  7 Members
+                  <CountUp to={7} /> Members
                 </span>
               </div>
               <div>
@@ -280,7 +307,7 @@ export default function CampusTourPage() {
                   National Team
                 </span>
                 <span className="font-display text-2xl uppercase text-[#14151A] dark:text-[#F6F2E7]">
-                  14 Members
+                  <CountUp to={14} /> Members
                 </span>
               </div>
               <div>
@@ -288,7 +315,7 @@ export default function CampusTourPage() {
                   Campuses
                 </span>
                 <span className="font-display text-2xl uppercase text-[#14151A] dark:text-[#F6F2E7]">
-                  14 Total
+                  <CountUp to={14} /> Total
                 </span>
               </div>
             </div>
@@ -395,32 +422,37 @@ export default function CampusTourPage() {
               {STEPS.map((s) => {
                 const Icon = s.icon;
                 return (
-                  <motion.article
+                  <motion.div
                     key={s.step}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-60px" }}
                     transition={{ duration: 0.55, delay: Number(s.step) * 0.08 }}
-                    className="relative rounded-[28px] p-7 sm:p-8 bg-white dark:bg-gradient-to-b dark:from-[#1c1d25] dark:to-[#15161D] border border-black/10 dark:border-[rgba(246,242,231,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] flex flex-col gap-4 hover:-translate-y-1 hover:border-[#FFD23F]/50 transition-all"
+                    className="h-full"
                   >
-                    <div className="flex items-center justify-between">
-                      <span
-                        aria-hidden="true"
-                        className="w-12 h-12 rounded-2xl bg-[#FFD23F]/15 border border-[#FFD23F]/30 text-[#FFD23F] flex items-center justify-center"
-                      >
-                        <Icon className="w-6 h-6" />
-                      </span>
-                      <span className="font-display text-3xl text-[#14151A]/15 dark:text-[#F6F2E7]/15 leading-none">
-                        {s.step}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-xl uppercase leading-snug text-[#14151A] dark:text-[#F6F2E7]">
-                      {s.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-[#46473f] dark:text-[rgba(246,242,231,0.7)]">
-                      {s.body}
-                    </p>
-                  </motion.article>
+                    <TiltCard
+                      max={7}
+                      className="h-full rounded-[28px] p-7 sm:p-8 bg-white dark:bg-gradient-to-b dark:from-[#1c1d25] dark:to-[#15161D] border border-black/10 dark:border-[rgba(246,242,231,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] flex flex-col gap-4 hover:border-[#FFD23F]/50 transition-colors will-change-transform"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span
+                          aria-hidden="true"
+                          className="w-12 h-12 rounded-2xl bg-[#FFD23F]/15 border border-[#FFD23F]/30 text-[#FFD23F] flex items-center justify-center"
+                        >
+                          <Icon className="w-6 h-6" />
+                        </span>
+                        <span className="font-display text-3xl text-[#14151A]/15 dark:text-[#F6F2E7]/15 leading-none">
+                          {s.step}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-xl uppercase leading-snug text-[#14151A] dark:text-[#F6F2E7]">
+                        {s.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-[#46473f] dark:text-[rgba(246,242,231,0.7)]">
+                        {s.body}
+                      </p>
+                    </TiltCard>
+                  </motion.div>
                 );
               })}
             </div>
@@ -444,13 +476,15 @@ export default function CampusTourPage() {
               activation tour? Reach the team directly.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-              <a
-                href="mailto:hello@unilife.com.ng"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm bg-[#FFD23F] text-[#14151A] border-2 border-[#FFD23F] shadow-[4px_4px_0_#ff3d81] hover:scale-[1.03] hover:shadow-[6px_6px_0_#ff3d81] active:scale-100 active:shadow-[2px_2px_0_#ff3d81] transition-all cursor-pointer"
-              >
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                hello@unilife.com.ng
-              </a>
+              <Magnetic strength={0.3}>
+                <a
+                  href="mailto:hello@unilife.com.ng"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm bg-[#FFD23F] text-[#14151A] border-2 border-[#FFD23F] shadow-[4px_4px_0_#ff3d81] hover:scale-[1.03] hover:shadow-[6px_6px_0_#ff3d81] active:scale-100 active:shadow-[2px_2px_0_#ff3d81] transition-all cursor-pointer"
+                >
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  hello@unilife.com.ng
+                </a>
+              </Magnetic>
               <a
                 href="https://www.instagram.com/unilife_connect"
                 target="_blank"
