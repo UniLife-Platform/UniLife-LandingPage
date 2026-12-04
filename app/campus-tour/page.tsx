@@ -13,7 +13,6 @@ import {
   Smartphone,
   Mail,
   Globe,
-  AtSign,
   Flag,
   Route,
 } from "lucide-react";
@@ -340,7 +339,7 @@ export default function CampusTourPage() {
 
             {/* Founding campus */}
             <div className="mb-8">
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a8a7f] mb-3">
+              <h3 className="font-body font-bold text-sm sm:text-base uppercase tracking-wide text-[#46473f] dark:text-[rgba(246,242,231,0.75)] mb-3">
                 Founding Campus — Where UniLife Started
               </h3>
               <div className="rounded-2xl border-2 border-[#FFD23F] bg-[#FFD23F]/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
@@ -367,7 +366,7 @@ export default function CampusTourPage() {
             {/* Phase 1 */}
             <div className="mb-8">
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a8a7f]">
+                <h3 className="font-body font-bold text-sm sm:text-base uppercase tracking-wide text-[#46473f] dark:text-[rgba(246,242,231,0.75)]">
                   Phase 1 — Mainland &amp; Western Corridor (6 Campuses)
                 </h3>
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#4f7fff]/12 text-[#4f7fff] border border-[#4f7fff]/30">
@@ -380,14 +379,14 @@ export default function CampusTourPage() {
             {/* Phase 2 */}
             <div>
               <div className="flex flex-wrap items-center gap-3 mb-3">
-                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a8a7f]">
+                <h3 className="font-body font-bold text-sm sm:text-base uppercase tracking-wide text-[#46473f] dark:text-[rgba(246,242,231,0.75)]">
                   Phase 2 — Expansion (7 Campuses)
                 </h3>
                 <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#ff3d81]/10 text-[#ff3d81] border border-[#ff3d81]/30">
                   Coming Soon
                 </span>
               </div>
-              <p className="text-xs text-[#8a8a7f] mb-3 font-mono uppercase tracking-wider">
+              <p className="text-sm mb-3 font-body font-semibold uppercase tracking-wide text-[#8a8a7f]">
                 Clusters: Ikorodu · Lekki-Epe · Island/Apapa
               </p>
               <CampusTable campuses={PHASE_2} dimmed />
@@ -478,22 +477,13 @@ export default function CampusTourPage() {
                 </a>
               </Magnetic>
               <a
-                href="https://www.instagram.com/unilife_connect"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm text-[#F6F2E7] border-2 border-[rgba(246,242,231,0.3)] hover:border-[#FFD23F] hover:text-[#FFD23F] transition-colors cursor-pointer"
-              >
-                <AtSign className="w-4 h-4" aria-hidden="true" />
-                @unilife_connect
-              </a>
-              <a
-                href="https://unilife.com.ng"
+                href="https://app.unilife.com.ng"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm text-[#F6F2E7] border-2 border-[rgba(246,242,231,0.3)] hover:border-[#4f7fff] hover:text-[#4f7fff] transition-colors cursor-pointer"
               >
                 <Globe className="w-4 h-4" aria-hidden="true" />
-                unilife.com.ng
+                app.unilife.com.ng
               </a>
             </div>
           </motion.div>
