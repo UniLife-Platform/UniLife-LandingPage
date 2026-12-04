@@ -85,15 +85,12 @@ const LOGO_CAMPUSES = [
   { name: "UNILAG", logo: "/campuses/unilag.png" },
   { name: "LASU", logo: "/campuses/lasu.png" },
   { name: "Trinity", logo: "/campuses/trinity.png" },
-  { name: "LASUED", logo: null },
   { name: "EkoUNIMED", logo: "/campuses/ekounimed.png" },
   { name: "Anchor", logo: "/campuses/anchor.png" },
   { name: "LASUSTECH", logo: "/campuses/lasustech.png" },
   { name: "Caleb", logo: "/campuses/caleb.png" },
-  { name: "Pan-Atlantic", logo: null },
   { name: "James Hope", logo: "/campuses/jameshope.png" },
   { name: "Augustine", logo: "/campuses/augustine.png" },
-  { name: "NOUN", logo: null },
   { name: "NUTM", logo: "/campuses/nutm.png" },
 ];
 
@@ -306,7 +303,7 @@ export default function CampusTourPage() {
         {/* Campus logo horizontal slide */}
         <div className="mb-16 md:mb-24">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#8a8a7f] text-center mb-5">
-            14 campuses on the route
+            {LOGO_CAMPUSES.length} campuses on the route
           </p>
           <div className="relative overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
             <motion.div
