@@ -102,7 +102,7 @@ export default function Home() {
             
               <a
   href="#study"
-  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[58px]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent !text-white border-2 border-white hover:bg-white hover:!text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[58px]"
 >
   See what&apos;s inside
 </a>
@@ -182,7 +182,7 @@ export default function Home() {
               </p>
               <a
                 href="#study"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent !text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:!text-white transition-all whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent !text-white border-2 border-white hover:bg-white hover:!text-[#14151A] transition-all whitespace-nowrap"
               >
                 See what&apos;s inside ↓
               </a>
@@ -528,6 +528,40 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* ---- CAMPUS ACTIVATION TOUR TEASER ---- */}
+        <section className="py-12 px-6 md:px-16 max-w-[1160px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ duration: 0.6 }}
+          >
+            <Link
+              href="/campus-tour"
+              className="group block bg-gradient-to-br from-[#4f7fff] to-[#1c2c66] rounded-[32px] p-8 md:p-12 border-2 border-[#14151A] shadow-[6px_6px_0px_#14151A] hover:-translate-y-1 hover:shadow-[8px_8px_0px_#ff3d81] transition-all duration-300 relative overflow-hidden"
+            >
+              <div className="absolute inset-0 opacity-10 bg-[repeating-linear-gradient(45deg,white_0_2px,transparent_2px_12px)] pointer-events-none" />
+              <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div className="max-w-2xl">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/30 text-white text-xs font-mono font-bold tracking-wide uppercase mb-4">
+                    <span className="w-2 h-2 rounded-full bg-[#FFD23F] animate-pulse" />
+                    Campus Activation Tour — Live
+                  </div>
+                  <h2 className="font-display text-3xl md:text-4xl uppercase text-white tracking-tight mb-3">
+                    We&apos;re touring campuses across Lagos.
+                  </h2>
+                  <p className="text-white/80 text-base leading-relaxed">
+                    See the phase-by-phase rollout — UNILAG, LASU, Caleb, Pan-Atlantic and more — plus how to get UniLife activated on your own campus.
+                  </p>
+                </div>
+                <span className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold text-[0.95rem] bg-[#FFD23F] !text-[#14151A] hover:bg-white transition-colors whitespace-nowrap shrink-0">
+                  View the tour map →
+                </span>
+              </div>
+            </Link>
+          </motion.div>
         </section>
 
         {/* ---- DOWNLOAD BAND ---- */}
