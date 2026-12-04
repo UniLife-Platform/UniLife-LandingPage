@@ -71,7 +71,7 @@ const STEPS = [
     icon: Megaphone,
     step: "02",
     title: "High-Visibility Presence",
-    body: "A 7-member uniformed field team deploys roll-up banners and printed flyers at high-traffic corridors, lecture theatres, and hostels.",
+    body: "Roll-up banners and printed flyers at high-traffic corridors, lecture theatres, and hostels.",
   },
   {
     icon: Smartphone,
@@ -281,9 +281,9 @@ export default function CampusTourPage() {
                 built around three core pillars: <strong className="text-[#14151A] dark:text-[#F6F2E7]">Study</strong>,{" "}
                 <strong className="text-[#14151A] dark:text-[#F6F2E7]">Connect</strong>, and{" "}
                 <strong className="text-[#14151A] dark:text-[#F6F2E7]">Thrive</strong>. To drive grassroots
-                adoption and build trusted campus communities, our 7-person Lagos
-                field activation team is executing an intensive, multi-university
-                awareness and onboarding tour across Lagos State.
+                adoption and build trusted campus communities, UniLife is running
+                an intensive, multi-university awareness and onboarding tour
+                across Lagos State.
               </p>
               <p>
                 Rather than relying solely on passive online ads, the UniLife
@@ -294,14 +294,6 @@ export default function CampusTourPage() {
               </p>
             </div>
             <div className="mt-8 pt-6 border-t border-black/10 dark:border-white/5 flex flex-wrap gap-6">
-              <div>
-                <span className="block font-mono text-[11px] uppercase tracking-wider text-[#8a8a7f] mb-1">
-                  Field Team
-                </span>
-                <span className="font-display text-2xl uppercase text-[#14151A] dark:text-[#F6F2E7]">
-                  <CountUp to={7} /> Members
-                </span>
-              </div>
               <div>
                 <span className="block font-mono text-[11px] uppercase tracking-wider text-[#8a8a7f] mb-1">
                   National Team
