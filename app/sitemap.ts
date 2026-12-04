@@ -17,6 +17,7 @@ const STATIC_PATHS = [
   "/faq",
   "/partners",
   "/alliances",
+  "/campus-tour",
   "/request",
   "/pricing",
   "/about",
