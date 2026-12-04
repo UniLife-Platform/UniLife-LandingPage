@@ -540,19 +540,18 @@ export default function Home() {
           >
             <Link
               href="/campus-tour"
-              className="group block bg-gradient-to-br from-white to-[#eef2ff] dark:from-[#4f7fff] dark:to-[#1c2c66] rounded-[32px] p-8 md:p-12 border-2 border-[#14151A] dark:border-[rgba(246,242,231,0.25)] shadow-[6px_6px_0px_#14151A] dark:shadow-[6px_6px_0px_rgba(0,0,0,0.5)] hover:-translate-y-1 hover:shadow-[8px_8px_0px_#ff3d81] transition-all duration-300 relative overflow-hidden"
+              className="group block bg-white dark:bg-gradient-to-b dark:from-[#1c1d25] dark:to-[#15161D] rounded-[32px] p-8 md:p-12 border border-black/10 dark:border-[rgba(246,242,231,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(20,21,26,0.14)] hover:border-[#FFD23F]/60 transition-all duration-300 relative overflow-hidden"
             >
-              <div className="absolute inset-0 opacity-10 bg-[repeating-linear-gradient(45deg,currentColor_0_2px,transparent_2px_12px)] pointer-events-none" />
               <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#14151A]/5 dark:bg-white/15 border border-[#14151A]/15 dark:border-white/30 text-[#14151A] dark:text-white text-xs font-mono font-bold tracking-wide uppercase mb-4">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD23F]/15 border border-[#FFD23F]/35 text-[#a8820a] dark:text-[#FFD23F] text-xs font-mono font-bold tracking-wide uppercase mb-4">
                     <span className="w-2 h-2 rounded-full bg-[#FFD23F] animate-pulse" />
                     Campus Activation Tour — Live
                   </div>
-                  <h2 className="font-display text-3xl md:text-4xl uppercase text-[#14151A] dark:text-white tracking-tight mb-3">
+                  <h2 className="font-display text-3xl md:text-4xl uppercase text-[#14151A] dark:text-[#F6F2E7] tracking-tight mb-3">
                     We&apos;re touring campuses across Lagos.
                   </h2>
-                  <p className="text-[#46473f] dark:text-white text-base leading-relaxed">
+                  <p className="text-[#46473f] dark:text-[rgba(246,242,231,0.7)] text-base leading-relaxed">
                     See the phase-by-phase rollout — UNILAG, LASU, Caleb, Pan-Atlantic and more — plus how to get UniLife activated on your own campus.
                   </p>
                 </div>

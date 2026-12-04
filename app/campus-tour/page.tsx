@@ -81,20 +81,20 @@ const STEPS = [
 ];
 
 const LOGO_CAMPUSES = [
-  { name: "OOU", domain: "oouagoiwoye.edu.ng" },
-  { name: "UNILAG", domain: "unilag.edu.ng" },
-  { name: "LASU", domain: "lasu.edu.ng" },
-  { name: "Trinity", domain: "trinityuniversity.edu.ng" },
-  { name: "LASUED", domain: "lasued.edu.ng" },
-  { name: "EkoUNIMED", domain: "ekounimed.edu.ng" },
-  { name: "Anchor", domain: "aul.edu.ng" },
-  { name: "LASUSTECH", domain: "lasustech.edu.ng" },
-  { name: "Caleb", domain: "calebuniversity.edu.ng" },
-  { name: "Pan-Atlantic", domain: "pan-atlantic.edu.ng" },
-  { name: "James Hope", domain: "jameshopeuniversity.edu.ng" },
-  { name: "Augustine", domain: "aui.edu.ng" },
-  { name: "NOUN", domain: "noun.edu.ng" },
-  { name: "NUTM", domain: "nutm.edu.ng" },
+  { name: "OOU", logo: "/campuses/oou.png" },
+  { name: "UNILAG", logo: "/campuses/unilag.png" },
+  { name: "LASU", logo: "/campuses/lasu.png" },
+  { name: "Trinity", logo: "/campuses/trinity.png" },
+  { name: "LASUED", logo: null },
+  { name: "EkoUNIMED", logo: "/campuses/ekounimed.png" },
+  { name: "Anchor", logo: "/campuses/anchor.png" },
+  { name: "LASUSTECH", logo: "/campuses/lasustech.png" },
+  { name: "Caleb", logo: "/campuses/caleb.png" },
+  { name: "Pan-Atlantic", logo: null },
+  { name: "James Hope", logo: "/campuses/jameshope.png" },
+  { name: "Augustine", logo: "/campuses/augustine.png" },
+  { name: "NOUN", logo: null },
+  { name: "NUTM", logo: "/campuses/nutm.png" },
 ];
 
 const fadeUp = {
@@ -128,7 +128,9 @@ function CategoryBadge({ category }: { category: Campus["category"] }) {
   );
 }
 
-function CampusChip({ name, domain }: { name: string; domain: string }) {
+function CampusChip({ name, logo }: { name: string; logo: string | null }) {
+  const [failed, setFailed] = React.useState(false);
+  const showLogo = logo && !failed;
   return (
     <span className="inline-flex items-center gap-2.5 pl-2 pr-5 py-2 rounded-full bg-white dark:bg-[#1a1b22] border border-black/10 dark:border-white/10 shadow-[0_4px_14px_rgba(20,21,26,0.06)] hover:border-[#FFD23F] hover:-translate-y-0.5 transition-all shrink-0">
       <span
@@ -138,15 +140,15 @@ function CampusChip({ name, domain }: { name: string; domain: string }) {
         <span className="font-display text-[11px] uppercase text-[#46473f] dark:text-[#F6F2E7]">
           {name.slice(0, 3)}
         </span>
-        <img
-          src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
-          alt={`${name} logo`}
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover bg-white"
-          onError={(e) => {
-            e.currentTarget.style.display = "none";
-          }}
-        />
+        {showLogo && (
+          <img
+            src={logo}
+            alt={`${name} logo`}
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover bg-white rounded-full"
+            onError={() => setFailed(true)}
+          />
+        )}
       </span>
       <span className="font-bold text-sm text-[#14151A] dark:text-[#F6F2E7] whitespace-nowrap">
         {name}
@@ -313,7 +315,7 @@ export default function CampusTourPage() {
               transition={{ duration: 40, ease: "linear", repeat: Infinity }}
             >
               {[...LOGO_CAMPUSES, ...LOGO_CAMPUSES].map((c, i) => (
-                <CampusChip key={`${c.name}-${i}`} name={c.name} domain={c.domain} />
+                <CampusChip key={`${c.name}-${i}`} name={c.name} logo={c.logo} />
               ))}
             </motion.div>
           </div>
