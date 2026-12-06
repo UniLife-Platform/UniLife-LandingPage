@@ -31,6 +31,15 @@
   /* Always-dark surface (role cards, hero blocks) in both themes */
   --surface-night: #0A0A0C;
   --focus-ring: #2f5bd8;
+  /* Christmas seasonal system (landing dress-up; brand accents unchanged) */
+  --xmas-pine: #0F3D2E;
+  --xmas-pine-deep: #0A2A20;
+  --xmas-cranberry: #A4161A;
+  --xmas-cranberry-bright: #C1121F;
+  --xmas-gold: #FFD23F;
+  --xmas-gold-deep: #C9A227;
+  --xmas-snow: #F7FBFF;
+  --xmas-ice: #D7E8F5;
 }
 
 html.dark, :root.dark {
@@ -293,4 +302,104 @@ html.dark .bg-black\/10 { background-color: rgba(246, 242, 231, 0.09) !important
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* =========================================================
+   CHRISTMAS LANDING DRESS-UP
+   Pine · cranberry · gold on the existing paper/ink system.
+   ========================================================= */
+
+.xmas-lights {
+  height: 4px;
+  width: 100%;
+  background:
+    radial-gradient(circle at 10% 50%, #ff3d81 0 3px, transparent 4px),
+    radial-gradient(circle at 30% 50%, #FFD23F 0 3px, transparent 4px),
+    radial-gradient(circle at 50% 50%, #4f7fff 0 3px, transparent 4px),
+    radial-gradient(circle at 70% 50%, #C1121F 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 50%, #FFD23F 0 3px, transparent 4px),
+    linear-gradient(90deg, #0F3D2E, #14532d 50%, #0F3D2E);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 4px;
+  box-shadow: 0 2px 8px rgba(15, 61, 46, 0.35);
+}
+
+.xmas-snowfield {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.xmas-snowfield span {
+  position: absolute;
+  top: -12px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.75;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+  animation: xmas-fall linear infinite;
+}
+
+.xmas-snowfield span:nth-child(1) { left: 6%; animation-duration: 11s; animation-delay: 0s; }
+.xmas-snowfield span:nth-child(2) { left: 14%; width: 4px; height: 4px; animation-duration: 14s; animation-delay: 2s; }
+.xmas-snowfield span:nth-child(3) { left: 22%; animation-duration: 12s; animation-delay: 4s; }
+.xmas-snowfield span:nth-child(4) { left: 31%; width: 5px; height: 5px; animation-duration: 16s; animation-delay: 1s; }
+.xmas-snowfield span:nth-child(5) { left: 40%; animation-duration: 13s; animation-delay: 3s; }
+.xmas-snowfield span:nth-child(6) { left: 48%; width: 3px; height: 3px; animation-duration: 15s; animation-delay: 5s; }
+.xmas-snowfield span:nth-child(7) { left: 57%; animation-duration: 12s; animation-delay: 0.5s; }
+.xmas-snowfield span:nth-child(8) { left: 66%; width: 5px; height: 5px; animation-duration: 17s; animation-delay: 2.5s; }
+.xmas-snowfield span:nth-child(9) { left: 74%; animation-duration: 14s; animation-delay: 4.5s; }
+.xmas-snowfield span:nth-child(10) { left: 83%; width: 4px; height: 4px; animation-duration: 12s; animation-delay: 1.5s; }
+.xmas-snowfield span:nth-child(11) { left: 91%; animation-duration: 15s; animation-delay: 3.5s; }
+.xmas-snowfield span:nth-child(12) { left: 97%; width: 3px; height: 3px; animation-duration: 18s; animation-delay: 0.2s; }
+
+@keyframes xmas-fall {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateY(110vh) translateX(18px); opacity: 0; }
+}
+
+.xmas-ribbon {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      #C1121F 0 12px,
+      #A4161A 12px 24px,
+      #0F3D2E 24px 36px,
+      #14532d 36px 48px
+    );
+}
+
+.xmas-garland {
+  background-image:
+    radial-gradient(circle at 12% 50%, #FFD23F 0 4px, transparent 5px),
+    radial-gradient(circle at 28% 50%, #C1121F 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 44% 50%, #4f7fff 0 4px, transparent 5px),
+    radial-gradient(circle at 60% 50%, #FFD23F 0 3.5px, transparent 4.5px),
+    radial-gradient(circle at 76% 50%, #ff3d81 0 4px, transparent 5px),
+    radial-gradient(circle at 92% 50%, #FFD23F 0 3.5px, transparent 4.5px),
+    linear-gradient(180deg, #0F3D2E 0%, #0A2A20 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+}
+
+.xmas-stamp {
+  border: 2px dashed var(--xmas-gold-deep);
+  color: var(--xmas-pine);
+  background: rgba(255, 210, 63, 0.2);
+  transform: rotate(-8deg);
+  letter-spacing: 0.12em;
+}
+
+html.dark .xmas-snowfield span {
+  background: #e8f4ff;
+  opacity: 0.55;
+}
+
+html.dark .xmas-stamp {
+  color: var(--xmas-gold);
+  background: rgba(255, 210, 63, 0.1);
+  border-color: rgba(255, 210, 63, 0.55);
 }

@@ -2,6 +2,7 @@
 
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import ChristmasLayer from "@/components/ChristmasLayer";
 import Link from "next/link";
 import { motion } from "motion/react";
 
@@ -18,16 +19,16 @@ export default function Home() {
 
         .id-card-stage { perspective: 1200px; display: flex; justify-content: center; z-index: 2; position: relative; width: 100%; }
         .id-card {
-          width: 100%; max-width: 360px; aspect-ratio: 340 / 490; 
+          width: 100%; max-width: 360px; aspect-ratio: 340 / 490;
           background: #fdfbf7; color: #14151A;
-          border-radius: 20px; padding: 24px; position: relative; 
+          border-radius: 20px; padding: 24px; position: relative;
           transform: rotateY(-6deg) rotateX(4deg);
-          box-shadow: 20px 24px 0 rgba(20,21,26,0.03), 0 30px 60px rgba(20,21,26,0.12);
-          overflow: hidden; border: 1px solid rgba(20,21,26,0.08);
+          box-shadow: 20px 24px 0 rgba(15,61,46,0.12), 0 30px 60px rgba(20,21,26,0.12);
+          overflow: hidden; border: 2px solid rgba(15,61,46,0.18);
           transition: transform 0.3s ease;
         }
         .id-card:hover { transform: rotateY(0deg) rotateX(0deg) translateY(-5px); }
-        
+
         .id-card__glare {
           position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
           background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
@@ -37,31 +38,45 @@ export default function Home() {
         @keyframes hologram-sweep { 0% { left: -100%; opacity: 0; } 20% { opacity: 1; } 40% { left: 200%; opacity: 0; } 100% { left: 200%; opacity: 0; } }
 
         .id-card__pin {
-          position: absolute; top: -10px; left: 50%; transform: translateX(-50%); 
+          position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
           width: 20px; height: 20px; border-radius: 50%;
-          background: radial-gradient(circle at 30% 30%, #fff, #ff3d81 60%); 
+          background: radial-gradient(circle at 30% 30%, #fff, #C1121F 55%, #0F3D2E 100%);
           box-shadow: 0 4px 6px rgba(0,0,0,0.2); z-index: 3;
         }
-        
+
+        .id-card__bauble {
+          position: absolute; top: 14px; right: 14px; width: 28px; height: 34px; z-index: 4;
+        }
+
         .animate-scan { animation: scan 3s infinite ease-in-out; }
         @keyframes scan { 0% { transform: translateY(0); } 50% { transform: translateY(15px); } 100% { transform: translateY(0); } }
-        
+
         .animate-bounce-slow { animation: bounce-coin 2.5s infinite ease-in-out; }
         @keyframes bounce-coin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+        .xmas-hero-bg {
+          background:
+            radial-gradient(ellipse 80% 60% at 70% 20%, rgba(15,61,46,0.07), transparent 55%),
+            radial-gradient(ellipse 50% 40% at 15% 80%, rgba(193,18,31,0.06), transparent 50%),
+            #F6F2E7;
+        }
       `}} />
 
-      <div className="bg-[#F6F2E7] text-[#14151A] min-h-screen overflow-x-clip font-body antialiased">
+      <div className="xmas-hero-bg text-[#14151A] min-h-screen overflow-x-clip font-body antialiased relative">
+        <ChristmasLayer />
+        <div className="relative z-10">
         <Nav active="/" />
+        <div className="xmas-ribbon h-1.5 w-full" aria-hidden="true" />
 
         {/* ---- HERO ---- */}
-        <header className="px-6 md:px-16 py-12 md:py-20 max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-x-12 gap-y-16 items-center min-h-[calc(100vh-90px)]">
+        <header className="px-6 md:px-16 py-12 md:py-20 max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-x-12 gap-y-16 items-center min-h-[calc(100vh-90px)] relative">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[1.5px] text-[#14151A] bg-white border border-[rgba(20,21,26,0.12)] px-3.5 py-1.5 rounded-full mb-6 uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#FFD23F]">
-              Open to students at any university
+            <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[1.5px] text-[#0F3D2E] bg-white border-2 border-[#0F3D2E]/25 px-3.5 py-1.5 rounded-full mb-6 uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#C1121F]">
+              Holiday term · Open to every university
             </span>
             <h1 className="font-display text-[clamp(2.8rem,7.4vw,5.4rem)] leading-[0.96] uppercase mb-6 text-[#14151A]">
               Everyone you go{" "}
@@ -73,9 +88,20 @@ export default function Home() {
                     animate={{ pathLength: 1 }}
                     transition={{ duration: 1.5, delay: 0.5, ease: "easeInOut" }}
                     d="M8 34C22 12 90 4 130 10C165 15 190 24 188 36C186 50 130 56 90 54C48 52 6 44 10 30"
-                    stroke="#FFD23F"
+                    stroke="#0F3D2E"
                     strokeWidth="6"
                     strokeLinecap="round"
+                  />
+                  <motion.path
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 1.5, delay: 0.7, ease: "easeInOut" }}
+                    d="M8 34C22 12 90 4 130 10C165 15 190 24 188 36C186 50 130 56 90 54C48 52 6 44 10 30"
+                    stroke="#C1121F"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray="6 10"
+                    opacity="0.85"
                   />
                 </svg>
               </span>{" "}
@@ -85,21 +111,22 @@ export default function Home() {
             <p className="text-[#46473f] text-[1.12rem] leading-[1.65] max-w-[480px] mb-8">
               UniLife brings your department, your marketplace, and your study
               group onto one app built for real students. No strangers, no bots —
-              just the people you already share a lecture hall with.
+              just the people you already share a lecture hall with. Season&apos;s
+              greetings from campus.
             </p>
-            
+
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <Link href="/download" className="group">
                 <motion.div
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-bold text-[0.88rem] bg-[#14151A] text-[#F6F2E7] border-2 border-[#14151A] shadow-[4px_4px_0_#ff3d81]"
-                  whileHover={{ scale: 1.04, y: -2, boxShadow: "6px 6px 0 #ff3d81" }}
-                  whileTap={{ scale: 0.96, y: 0, boxShadow: "2px 2px 0 #ff3d81" }}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full font-bold text-[0.88rem] bg-[#0F3D2E] text-[#F6F2E7] border-2 border-[#0F3D2E] shadow-[4px_4px_0_#C1121F]"
+                  whileHover={{ scale: 1.04, y: -2, boxShadow: "6px 6px 0 #C1121F" }}
+                  whileTap={{ scale: 0.96, y: 0, boxShadow: "2px 2px 0 #C1121F" }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
                 >
                   Download App →
                 </motion.div>
               </Link>
-            
+
               <a
   href="#study"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[58px]"
@@ -109,8 +136,8 @@ export default function Home() {
             </div>
 
             <div className="flex flex-wrap gap-3 mt-4">
-              <span className="font-mono text-[0.74rem] px-4 py-2 rounded-full border border-[rgba(20,21,26,0.12)] text-[#8a8a7f] bg-white"><b className="text-[#14151A]">400+</b> Students in</span>
-              <span className="font-mono text-[0.74rem] px-4 py-2 rounded-full border border-[rgba(20,21,26,0.12)] text-[#8a8a7f] bg-white"><b className="text-[#14151A]">Live now</b></span>
+              <span className="font-mono text-[0.74rem] px-4 py-2 rounded-full border border-[rgba(20,21,26,0.12)] text-[#8a8a7f] bg-white"><b className="text-[#0F3D2E]">400+</b> Students in</span>
+              <span className="font-mono text-[0.74rem] px-4 py-2 rounded-full border border-[rgba(20,21,26,0.12)] text-[#8a8a7f] bg-white"><b className="text-[#C1121F]">Live now</b></span>
               <span className="font-mono text-[0.74rem] px-4 py-2 rounded-full border border-[rgba(20,21,26,0.12)] text-[#8a8a7f] bg-white"><b className="text-[#14151A]">Real</b> Verified profiles</span>
             </div>
           </motion.div>
@@ -124,38 +151,45 @@ export default function Home() {
               <motion.div className="id-card" animate={{ y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}>
                 <div className="id-card__glare"></div>
                 <div className="id-card__pin"></div>
-                
+                <svg className="id-card__bauble" viewBox="0 0 28 34" aria-hidden="true">
+                  <rect x="10" y="0" width="8" height="6" rx="1" fill="#0F3D2E" />
+                  <circle cx="14" cy="20" r="12" fill="#C1121F" stroke="#FFD23F" strokeWidth="2" />
+                  <path d="M6 18h16M6 23h16" stroke="#FFD23F" strokeWidth="1.2" opacity="0.7" />
+                  <circle cx="14" cy="8" r="2" fill="#FFD23F" />
+                </svg>
+
                 <div className="flex justify-between items-center font-mono text-[0.65rem] tracking-[1px] text-[#8a8a7f] mb-4 uppercase font-semibold">
                   <div className="flex items-center gap-2">
-                    <span className="bg-[#4f7fff] text-white px-1.5 py-0.5 rounded font-display text-[0.8rem] font-bold">U</span>
+                    <span className="bg-[#0F3D2E] text-white px-1.5 py-0.5 rounded font-display text-[0.8rem] font-bold">U</span>
                     <span>UNILIFE CAMPUS ID</span>
                   </div>
-                  <span>2026/27</span>
+                  <span>HOL 2026</span>
                 </div>
 
-                <div className="w-full h-[170px] rounded-xl mb-5 bg-gradient-to-br from-[#8fb0ff] to-[#1c2c66] flex items-center justify-center relative overflow-hidden before:content-[''] before:absolute before:inset-0 before:bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_10px)]">
+                <div className="w-full h-[170px] rounded-xl mb-5 bg-gradient-to-br from-[#14532d] to-[#0A2A20] flex items-center justify-center relative overflow-hidden before:content-[''] before:absolute before:inset-0 before:bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.05)_0_2px,transparent_2px_10px)]">
                   <span role="img" aria-label="Student photo placeholder" className="relative z-10 flex h-[64px] w-[64px] items-center justify-center rounded-md bg-white/15 font-display text-2xl text-white">U</span>
+                  <span className="absolute bottom-2 right-3 font-mono text-[0.55rem] tracking-wider text-[#FFD23F] uppercase">Season&apos;s Greetings</span>
                 </div>
 
                 <h2 className="font-display text-[2.2rem] uppercase leading-none mb-1">You, Verified</h2>
                 <div className="font-mono text-[0.75rem] text-[#46473f] mb-6 tracking-[0.5px] font-semibold">MATRIC • COMP ENG / 300L</div>
 
                 <div className="flex gap-3 mb-5">
-                  <div className="flex-1 bg-[rgba(20,21,26,0.04)] rounded-lg p-3">
+                  <div className="flex-1 bg-[rgba(15,61,46,0.06)] rounded-lg p-3">
                     <b className="block font-display text-[1.4rem] leading-[1.1] mb-0.5">4,250</b>
                     <span className="font-mono text-[0.55rem] tracking-[1px] text-[#8a8a7f] uppercase font-semibold">SP BALANCE</span>
                   </div>
-                  <div className="flex-1 bg-[rgba(20,21,26,0.04)] rounded-lg p-3">
+                  <div className="flex-1 bg-[rgba(193,18,31,0.06)] rounded-lg p-3">
                     <b className="block font-display text-[1.4rem] leading-[1.1] mb-0.5">#1</b>
                     <span className="font-mono text-[0.55rem] tracking-[1px] text-[#8a8a7f] uppercase font-semibold">DEPT. RANK</span>
                   </div>
                 </div>
 
-                <div className="absolute bottom-[56px] left-0 right-0 h-[1px] bg-[rgba(20,21,26,0.06)] border-b border-white"></div>
-                
+                <div className="absolute bottom-[56px] left-0 right-0 h-[1px] bg-[rgba(15,61,46,0.1)] border-b border-white"></div>
+
                 <div className="absolute bottom-4 left-6 right-4 flex justify-between items-end">
                   <img loading="lazy" decoding="async" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=UL-26-COMPENG-HARRISON" className="w-[42px] h-[42px] rounded mix-blend-multiply opacity-85" alt="Verified QR" />
-                  <div className="border-2 border-[#34d399] text-[#34d399] font-mono text-[0.7rem] font-bold tracking-[1.5px] px-2.5 py-1 rounded-md -rotate-6">VERIFIED ✓</div>
+                  <div className="border-2 border-[#0F3D2E] text-[#0F3D2E] font-mono text-[0.7rem] font-bold tracking-[1.5px] px-2.5 py-1 rounded-md -rotate-6 bg-[#FFD23F]/30">VERIFIED ✓</div>
                 </div>
               </motion.div>
             </motion.div>
@@ -171,7 +205,7 @@ export default function Home() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block font-mono text-xs tracking-widest text-[#46473f] bg-white border border-[rgba(20,21,26,0.12)] px-4 py-1.5 rounded-full mb-6 uppercase">
+              <span className="inline-block font-mono text-xs tracking-widest text-[#0F3D2E] bg-white border border-[rgba(15,61,46,0.18)] px-4 py-1.5 rounded-full mb-6 uppercase">
                 Course outline
               </span>
               <h2 className="font-display text-[clamp(2rem,4vw,2.8rem)] uppercase mb-4 leading-[1.05] text-[#14151A]">
@@ -233,9 +267,9 @@ export default function Home() {
                 title: "Communities",
                 desc: "Departmental groups, anonymous confessions, campus feed.",
                 href: "/communities",
-                accent: "#ff3d81",
-                accentBg: "rgba(255,61,129,0.08)",
-                accentBorder: "rgba(255,61,129,0.25)",
+                accent: "#A4161A",
+                accentBg: "rgba(164,22,26,0.08)",
+                accentBorder: "rgba(164,22,26,0.28)",
                 img: "https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=500&auto=format&fit=crop",
               },
               {
@@ -243,9 +277,9 @@ export default function Home() {
                 title: "Marketplace",
                 desc: "Buy and sell peer-to-peer, zero fees for early sellers.",
                 href: "#marketplace",
-                accent: "#b8860b",
-                accentBg: "rgba(255,210,63,0.15)",
-                accentBorder: "rgba(255,210,63,0.4)",
+                accent: "#C9A227",
+                accentBg: "rgba(255,210,63,0.18)",
+                accentBorder: "rgba(201,162,39,0.45)",
                 img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=500&auto=format&fit=crop",
               },
               {
@@ -253,9 +287,9 @@ export default function Home() {
                 title: "Study Hub",
                 desc: "Past questions, AI tutor, and a live CGPA calculator.",
                 href: "#study",
-                accent: "#4f7fff",
-                accentBg: "rgba(79,127,255,0.08)",
-                accentBorder: "rgba(79,127,255,0.25)",
+                accent: "#0F3D2E",
+                accentBg: "rgba(15,61,46,0.1)",
+                accentBorder: "rgba(15,61,46,0.3)",
                 img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=500&auto=format&fit=crop",
               },
               {
@@ -263,9 +297,9 @@ export default function Home() {
                 title: "SP Wallet",
                 desc: "Earn Status Points, spend them, climb the leaderboard.",
                 href: "#gamification",
-                accent: "#059669",
-                accentBg: "rgba(52,211,153,0.12)",
-                accentBorder: "rgba(52,211,153,0.3)",
+                accent: "#C1121F",
+                accentBg: "rgba(193,18,31,0.1)",
+                accentBorder: "rgba(193,18,31,0.3)",
                 img: "https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=500&auto=format&fit=crop",
               },
             ].map((m) => (
@@ -317,7 +351,7 @@ export default function Home() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block font-mono text-xs tracking-widest text-[#46473f] bg-white border border-[rgba(20,21,26,0.12)] px-4 py-1.5 rounded-full mb-6 uppercase">
+              <span className="inline-block font-mono text-xs tracking-widest text-[#0F3D2E] bg-white border border-[rgba(15,61,46,0.18)] px-4 py-1.5 rounded-full mb-6 uppercase">
                 Digital Library & AI
               </span>
 
@@ -338,7 +372,7 @@ export default function Home() {
                   { icon: "📈", title: "CGPA Calculator", desc: "Track your academic standing in real-time." },
                 ].map((f) => (
                   <div key={f.title} className="flex items-start gap-4">
-                    <div className="w-11 h-11 shrink-0 rounded-xl bg-[rgba(79,127,255,0.1)] border border-[rgba(79,127,255,0.3)] flex items-center justify-center text-lg">
+                    <div className="w-11 h-11 shrink-0 rounded-xl bg-[rgba(15,61,46,0.1)] border border-[rgba(15,61,46,0.3)] flex items-center justify-center text-lg">
                       {f.icon}
                     </div>
                     <div>
@@ -357,10 +391,10 @@ export default function Home() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <img loading="lazy" decoding="async" 
-                src="https://images.unsplash.com/photo-1531496730074-83b638c0a7ac?q=80&w=800&auto=format&fit=crop" 
-                alt="Nigerian Students Studying" 
-                className="w-full h-auto aspect-[4/5] object-cover rounded-[24px] shadow-2xl" 
+              <img loading="lazy" decoding="async"
+                src="https://images.unsplash.com/photo-1531496730074-83b638c0a7ac?q=80&w=800&auto=format&fit=crop"
+                alt="Nigerian Students Studying"
+                className="w-full h-auto aspect-[4/5] object-cover rounded-[24px] shadow-2xl border-4 border-white"
               />
               
               <motion.div 
@@ -368,12 +402,12 @@ export default function Home() {
                 animate={{ y: [0, 10, 0] }}
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
               >
-                <div className="w-full h-[2px] bg-[#4f7fff] mb-3 relative shadow-[0_0_10px_#4f7fff] animate-scan"></div>
+                <div className="w-full h-[2px] bg-[#0F3D2E] mb-3 relative shadow-[0_0_10px_#0F3D2E] animate-scan"></div>
                 <div className="flex justify-between font-mono text-[0.65rem] text-[#8a8a7f] mb-3 font-semibold uppercase">
-                  <span>PDF</span> 
+                  <span>PDF</span>
                   <span>MTH 201 - Vector Calc</span>
                 </div>
-                <div className="bg-[#f4f6fc] p-3 rounded-xl border-l-4 border-[#4f7fff]">
+                <div className="bg-[#f4f6fc] p-3 rounded-xl border-l-4 border-[#0F3D2E]">
                   <div className="text-[0.85rem] text-[#14151A] leading-snug font-medium">
                     Let&apos;s break down Green&apos;s Theorem. Ready for a quick quiz?
                   </div>
@@ -385,7 +419,7 @@ export default function Home() {
 
         {/* ---- MARKETPLACE ---- */}
         <section id="marketplace" className="pb-24 px-6 md:px-16 max-w-[1160px] mx-auto">
-          <div className="bg-[rgba(255,210,63,0.15)] rounded-[32px] p-8 md:p-16">
+          <div className="rounded-[32px] p-8 md:p-16 border-2 border-[#0F3D2E]/20" style={{ background: "linear-gradient(145deg, rgba(15,61,46,0.1), rgba(193,18,31,0.08) 55%, rgba(255,210,63,0.16))" }}>
             <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-16 items-center">
               
               <motion.div 
@@ -414,7 +448,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="flex">
-                    <span className="font-mono text-[0.65rem] bg-[rgba(52,211,153,0.15)] text-[#059669] px-2 py-1 rounded font-bold uppercase tracking-wide">Verified Seller</span>
+                    <span className="font-mono text-[0.65rem] bg-[rgba(15,61,46,0.12)] text-[#0F3D2E] px-2 py-1 rounded font-bold uppercase tracking-wide">Verified Seller</span>
                   </div>
                 </motion.div>
               </motion.div>
@@ -425,7 +459,7 @@ export default function Home() {
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
-                <span className="inline-block font-mono text-xs tracking-widest text-[#46473f] bg-white border border-[rgba(20,21,26,0.12)] px-3 py-1 rounded-full mb-4 uppercase">
+                <span className="inline-block font-mono text-xs tracking-widest text-[#0F3D2E] bg-white border border-[rgba(15,61,46,0.18)] px-3 py-1 rounded-full mb-4 uppercase">
                   Campus Marketplace
                 </span>
                 <h2 className="font-display text-4xl md:text-5xl uppercase mb-4 leading-tight">
@@ -434,7 +468,7 @@ export default function Home() {
                 <p className="text-[#46473f] text-lg leading-relaxed mb-8">
                   Textbooks, electronics, and hostel essentials — sold peer-to-peer by students you can actually find again. Open a branded UniShop with inventory management and reach a captive campus audience. Zero fees for early adopters.
                 </p>
-                <Link href="/sellers" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-[#14151A] !text-white border-2 border-[#14151A] shadow-[4px_4px_0_#ff3d81] hover:shadow-[6px_6px_0_#ff3d81] hover:-translate-y-0.5 transition-all whitespace-nowrap">
+                <Link href="/sellers" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-[#0F3D2E] !text-white border-2 border-[#0F3D2E] shadow-[4px_4px_0_#C1121F] hover:shadow-[6px_6px_0_#C1121F] hover:-translate-y-0.5 transition-all whitespace-nowrap">
                   Open your storefront →
                 </Link>
               </motion.div>
@@ -445,7 +479,7 @@ export default function Home() {
         {/* ---- GAMIFICATION & LEADERBOARDS ---- */}
         <section id="gamification" className="py-16 px-6 md:px-16 max-w-[1160px] mx-auto">
           <div className="max-w-[700px] mx-auto text-center mb-16">
-            <span className="inline-block font-mono text-xs tracking-widest text-[#46473f] bg-white border border-[rgba(20,21,26,0.12)] px-3 py-1 rounded-full mb-4 uppercase">
+            <span className="inline-block font-mono text-xs tracking-widest text-[#0F3D2E] bg-white border border-[rgba(15,61,46,0.18)] px-3 py-1 rounded-full mb-4 uppercase">
               The Campus Economy
             </span>
             <h2 className="font-display text-4xl md:text-5xl uppercase mb-4">
@@ -465,8 +499,8 @@ export default function Home() {
               transition={{ duration: 0.5 }}
             >
               <div className="h-40 bg-[#fdfbf7] rounded-2xl mb-6 border border-[rgba(20,21,26,0.12)] flex flex-col items-center justify-center relative overflow-hidden">
-                <div className="w-14 h-14 bg-[#FFD23F] rounded-full flex items-center justify-center font-display text-xl border-2 border-[#14151A] shadow-[0_6px_0_#14151A] mb-4 animate-bounce-slow text-[#14151A]">SP</div>
-                <div className="bg-[#14151A] text-[#FFD23F] font-mono text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">+50 SP (Login Streak)</div>
+                <div className="w-14 h-14 bg-[#FFD23F] rounded-full flex items-center justify-center font-display text-xl border-2 border-[#0F3D2E] shadow-[0_6px_0_#0F3D2E] mb-4 animate-bounce-slow text-[#0F3D2E]">SP</div>
+                <div className="bg-[#0F3D2E] text-[#FFD23F] font-mono text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">+50 SP (Login Streak)</div>
               </div>
               <h3 className="font-bold text-2xl mb-3 text-[#14151A]">SP Wallet & Store</h3>
               <p className="text-[#46473f] leading-relaxed">
@@ -481,9 +515,9 @@ export default function Home() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <div className="h-40 bg-gradient-to-br from-[#8fb0ff] to-[#4f7fff] rounded-2xl mb-6 flex flex-col gap-3 p-6 items-stretch justify-center">
-                <div className="bg-white px-4 py-2.5 rounded-lg flex items-center justify-between shadow-lg border-l-4 border-[#FFD23F] scale-[1.02] z-10">
-                  <span className="font-display text-lg text-[#2b1e00] w-6">1</span>
+              <div className="h-40 bg-gradient-to-br from-[#14532d] to-[#0A2A20] rounded-2xl mb-6 flex flex-col gap-3 p-6 items-stretch justify-center">
+                <div className="bg-white px-4 py-2.5 rounded-lg flex items-center justify-between shadow-lg border-l-4 border-[#C1121F] scale-[1.02] z-10">
+                  <span className="font-display text-lg text-[#0F3D2E] w-6">1</span>
                   <span className="font-semibold text-[0.9rem] text-[#14151A]">Toluwani A.</span>
                   <span className="font-mono text-[0.7rem] text-[#8a8a7f] font-bold">Lv. 12</span>
                 </div>
@@ -503,11 +537,11 @@ export default function Home() {
 
         {/* ---- VERIFIED SPONSORSHIPS TEASER ---- */}
         <section className="py-12 px-6 md:px-16 max-w-[1160px] mx-auto">
-          <div className="bg-white border-2 border-[#14151A] rounded-[32px] p-8 md:p-12 shadow-[6px_6px_0px_#14151A] relative overflow-hidden">
+          <div className="bg-white border-2 border-[#0F3D2E] rounded-[32px] p-8 md:p-12 shadow-[6px_6px_0px_#C1121F] relative overflow-hidden">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-mono font-bold tracking-wide uppercase mb-3">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#0F3D2E]/10 border border-[#0F3D2E]/30 text-[#0F3D2E] text-xs font-mono font-bold tracking-wide uppercase mb-3">
+                  <span className="w-2 h-2 rounded-full bg-[#C1121F] animate-pulse" />
                   Verified Corporate Grants & Scholarships
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl uppercase text-[#14151A] tracking-tight mb-2">
@@ -521,7 +555,7 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0">
                 <Link
                   href="/sponsorships"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold text-[0.95rem] bg-[#14151A] !text-white hover:bg-[#ff3d81] transition-colors shadow-[3px_3px_0px_rgba(0,0,0,0.3)] whitespace-nowrap text-center"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-bold text-[0.95rem] bg-[#0F3D2E] !text-white hover:bg-[#C1121F] transition-colors shadow-[3px_3px_0px_#FFD23F] whitespace-nowrap text-center"
                 >
                   Browse Verified Funds →
                 </Link>
@@ -540,12 +574,13 @@ export default function Home() {
           >
             <Link
               href="/campus-tour"
-              className="group block bg-white dark:bg-gradient-to-b dark:from-[#1c1d25] dark:to-[#15161D] rounded-[32px] p-8 md:p-12 border border-black/10 dark:border-[rgba(246,242,231,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(20,21,26,0.14)] hover:border-[#FFD23F]/60 transition-all duration-300 relative overflow-hidden"
+              className="group block bg-white dark:bg-gradient-to-b dark:from-[#1c1d25] dark:to-[#15161D] rounded-[32px] p-8 md:p-12 border border-black/10 dark:border-[rgba(246,242,231,0.12)] shadow-[0_10px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:-translate-y-1 hover:shadow-[0_24px_48px_rgba(15,61,46,0.16)] hover:border-[#0F3D2E]/40 transition-all duration-300 relative overflow-hidden"
             >
+              <div className="absolute top-0 left-0 right-0 h-1 xmas-lights pointer-events-none" aria-hidden="true" />
               <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="max-w-2xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFD23F]/15 border border-[#FFD23F]/35 text-[#a8820a] dark:text-[#FFD23F] text-xs font-mono font-bold tracking-wide uppercase mb-4">
-                    <span className="w-2 h-2 rounded-full bg-[#FFD23F] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#C1121F] animate-pulse" />
                     Campus Activation Tour — Live
                   </div>
                   <h2 className="font-display text-3xl md:text-4xl uppercase text-[#14151A] dark:text-[#F6F2E7] tracking-tight mb-3">
@@ -565,26 +600,30 @@ export default function Home() {
 
         {/* ---- DOWNLOAD BAND ---- */}
         <section className="py-24 px-6 md:px-16 max-w-[1160px] mx-auto mt-20">
-          <motion.div 
-            className="bg-[#14151A] text-[#F6F2E7] rounded-[32px] p-12 md:p-16 text-center relative shadow-2xl"
+          <motion.div
+            className="bg-[#0F3D2E] text-[#F6F2E7] rounded-[32px] p-12 md:p-16 text-center relative shadow-2xl overflow-hidden"
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6 }}
           >
-            <span className="inline-block font-mono text-xs tracking-widest text-[#FFD23F] border border-[rgba(255,210,63,0.3)] px-4 py-1.5 rounded-full mb-6 uppercase">
-              Get UniLife
+            <div className="absolute inset-x-0 top-0 h-1.5 xmas-ribbon" aria-hidden="true" />
+            <div className="absolute top-6 right-6 w-16 h-16 rounded-full border-4 border-[#C1121F] bg-[#FFD23F]/20 shadow-inner hidden md:block" aria-hidden="true">
+              <div className="absolute inset-2 rounded-full border-2 border-dashed border-[#FFD23F]/70" />
+            </div>
+            <span className="inline-block font-mono text-xs tracking-widest text-[#FFD23F] border border-[rgba(255,210,63,0.4)] bg-[rgba(255,210,63,0.08)] px-4 py-1.5 rounded-full mb-6 uppercase">
+              Holiday drop · Get UniLife
             </span>
             <h2 className="font-display text-[clamp(2rem,4vw,2.8rem)] uppercase mb-4 text-[#F6F2E7]">Your admission is confirmed.</h2>
             <p className="text-[rgba(246,242,231,0.75)] mb-10 max-w-[500px] mx-auto leading-relaxed text-lg">
               Download the app, verify your student profile, and start earning SP from day one. No invite code needed.
             </p>
-            
+
             <div className="flex flex-wrap justify-center items-center gap-6">
-              <Link href="/download" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-[1rem] bg-[#FFD23F] !text-[#14151A] hover:bg-[#ffe066] hover:scale-105 hover:-translate-y-1 transition-all shadow-[0_10px_25px_rgba(255,210,63,0.25)] whitespace-nowrap">
+              <Link href="/download" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-[1rem] bg-[#FFD23F] !text-[#0F3D2E] hover:bg-[#ffe066] hover:scale-105 hover:-translate-y-1 transition-all shadow-[0_10px_25px_rgba(255,210,63,0.3)] whitespace-nowrap">
                 Get the App →
               </Link>
-              <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-[1rem] bg-transparent !text-white border-2 border-[rgba(255,255,255,0.2)] hover:bg-[#F6F2E7] hover:!text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[60px]">
+              <Link href="/pricing" className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-bold text-[1rem] bg-transparent !text-white border-2 border-[rgba(255,255,255,0.25)] hover:bg-[#F6F2E7] hover:!text-[#0F3D2E] transition-all whitespace-nowrap h-[56px] md:h-[60px]">
                 See Pro Plans
               </Link>
             </div>
@@ -592,6 +631,7 @@ export default function Home() {
         </section>
         
         <Footer />
+        </div>
       </div>
     </>
   );
