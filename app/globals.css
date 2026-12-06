@@ -332,10 +332,15 @@ html.dark .bg-black\/10 { background-color: rgba(246, 242, 231, 0.09) !important
 
 .xmas-starfield {
   pointer-events: none;
-  position: absolute;
+  /* viewport-fixed: never size the canvas to full page height */
+  position: fixed;
   inset: 0;
   overflow: hidden;
   z-index: 0;
+  /* isolate so the canvas layer doesn't force full-page repaints on scroll */
+  isolation: isolate;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .xmas-starfield canvas {
