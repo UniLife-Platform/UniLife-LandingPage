@@ -66,7 +66,7 @@ export default function Home() {
         }
       `}} />
 
-      <div className="xmas-hero-bg text-[#14151A] min-h-screen overflow-x-clip font-body antialiased relative">
+      <div className="xmas-hero-bg text-[var(--ink)] min-h-screen overflow-x-clip font-body antialiased relative">
         <ChristmasLayer />
         <div className="relative z-10">
         <Nav active="/" />
@@ -79,7 +79,7 @@ export default function Home() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <span className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[1.5px] text-[#1F4A38] bg-white/90 border border-[rgba(31,74,56,0.2)] px-3.5 py-1.5 rounded-full mb-6 uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#C9A66B]">
+            <span data-holiday-badge className="inline-flex items-center gap-2 font-mono text-[0.72rem] tracking-[1.5px] text-[#14151A] bg-white/90 border border-[rgba(31,74,56,0.2)] px-3.5 py-1.5 rounded-full mb-6 uppercase before:content-[''] before:w-1.5 before:h-1.5 before:rounded-full before:bg-[#C9A66B]">
               Holiday term · Open to every university
             </span>
             <h1 className="font-display text-[clamp(2.8rem,7.4vw,5.4rem)] leading-[0.96] uppercase mb-6 text-[#14151A]">
@@ -133,7 +133,8 @@ export default function Home() {
 
               <a
   href="#study"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white dark:text-white dark:border-white dark:hover:bg-white dark:hover:text-[#14151A] transition-all whitespace-nowrap h-[56px] md:h-[58px]"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:text-white transition-all whitespace-nowrap h-[56px] md:h-[58px]"
+                data-see-inside
 >
   See what&apos;s inside
 </a>
@@ -221,6 +222,7 @@ export default function Home() {
               <a
                 href="#study"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-bold text-[0.88rem] bg-transparent !text-[#14151A] border-2 border-[#14151A] hover:bg-[#14151A] hover:!text-white transition-all whitespace-nowrap"
+                data-see-inside
               >
                 See what&apos;s inside ↓
               </a>
